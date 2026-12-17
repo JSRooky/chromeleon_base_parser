@@ -1,0 +1,34 @@
+Окно:
+  powershell -STA -File .\copy_sequences_ui.ps1
+
+copy_sequences.ps1 — чтение базы Chromeleon и копирование сиквенса.
+Скрипт только читает SQL. Сначала указывается путь к vault, затем -Read и одна команда.
+
+Дерево базы:
+  powershell -File .\copy_sequences.ps1 -Base "C:\ProgramData\Dionex\Chromeleon\DataVaults\ChromeleonLocal" -Read -Tree
+
+Только одна папка:
+  powershell -File .\copy_sequences.ps1 -Base "C:\ProgramData\Dionex\Chromeleon\DataVaults\ChromeleonLocal" -Read -Tree -Folder SEC/2026
+
+Имена сиквенсов в папке:
+  powershell -File .\copy_sequences.ps1 -Base "C:\ProgramData\Dionex\Chromeleon\DataVaults\ChromeleonLocal" -Read -List -Folder SEC/2026
+
+Копия сиквенсов папки. Каждый сиквенс пишется отдельным файлом .cmbx в -To, вложенные папки тоже разбираются по сиквенсам.
+Файл .cmbx с тем же именем в -To пропускается.
+  powershell -File .\copy_sequences.ps1 -Base "C:\ProgramData\Dionex\Chromeleon\DataVaults\ChromeleonLocal" -Read -Copy -Folder SEC/2026 -To C:\Temp\chromeleon-out
+  powershell -File .\copy_sequences.ps1 -Base "C:\ProgramData\Dionex\Chromeleon\DataVaults\ChromeleonLocal" -Read -Copy -Folder SEC/2026 -Name 2026-10-27 -To C:\Temp\chromeleon-out
+
+Параметры
+  -Base      каталог vault, в нём лежит .mdf и RawFiles. Обязателен.
+  -Read      начать чтение. Без -Read команды не выполняются.
+  -Tree      вывести дерево: база, папки, сиквенсы.
+  -List      вывести имена сиквенсов. Нужен -Folder.
+  -Copy      записать сиквенсы из -Folder как отдельные .cmbx, если такого файла в -To ещё нет.
+  -Folder    папка внутри vault, например SEC/2026.
+  -Name      копировать только этот сиквенс. Без -Name копируются все недостающие в папке.
+  -To        каталог назначения. Сиквенс уже есть, если там лежит файл <имя>.cmbx.
+  -Server    экземпляр SQL, по умолчанию localhost\SQLEXPRESS.
+
+Имя базы берётся из файла .mdf в -Base. Результат -Copy — один файл .cmbx на сиквенс, его открывает Chromeleon.
+Повторный -Copy пропускает уже лежащие .cmbx.
+У каждого копируемого сиквенса своя полоса прогресса. В конце строки ok, skip или error. При error незаписанный .cmbx удаляется.
