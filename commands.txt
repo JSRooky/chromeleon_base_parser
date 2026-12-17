@@ -1,4 +1,7 @@
-Окно:
+Окно на C#:
+  src\ChromeleonCopy\bin\Release\net48\ChromeleonCopy.exe
+
+Окно на PowerShell:
   powershell -STA -File .\copy_sequences_ui.ps1
 
 copy_sequences.ps1 — чтение базы Chromeleon и копирование сиквенса.
