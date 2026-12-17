@@ -9,3 +9,14 @@ C:\Users\Sirius\Documents\VSC\chromeleon_base_parser\src\ChromeleonCopy\obj\Rele
 C:\Users\Sirius\Documents\VSC\chromeleon_base_parser\src\ChromeleonCopy\obj\Release\net48\ChromeleonCopy.sourcelink.json
 C:\Users\Sirius\Documents\VSC\chromeleon_base_parser\src\ChromeleonCopy\obj\Release\net48\ChromeleonCopy.exe
 C:\Users\Sirius\Documents\VSC\chromeleon_base_parser\src\ChromeleonCopy\obj\Release\net48\ChromeleonCopy.pdb
+H:\GIT\chromeleon_base_parser\src\ChromeleonCopy\obj\Release\net48\ChromeleonCopy.csproj.AssemblyReference.cache
+H:\GIT\chromeleon_base_parser\src\ChromeleonCopy\obj\Release\net48\ChromeleonCopy.GeneratedMSBuildEditorConfig.editorconfig
+H:\GIT\chromeleon_base_parser\src\ChromeleonCopy\obj\Release\net48\ChromeleonCopy.AssemblyInfoInputs.cache
+H:\GIT\chromeleon_base_parser\src\ChromeleonCopy\obj\Release\net48\ChromeleonCopy.AssemblyInfo.cs
+H:\GIT\chromeleon_base_parser\src\ChromeleonCopy\obj\Release\net48\ChromeleonCopy.csproj.CoreCompileInputs.cache
+H:\GIT\chromeleon_base_parser\src\ChromeleonCopy\obj\Release\net48\ChromeleonCopy.sourcelink.json
+H:\GIT\chromeleon_base_parser\src\ChromeleonCopy\obj\Release\net48\ChromeleonCopy.exe
+H:\GIT\chromeleon_base_parser\src\ChromeleonCopy\obj\Release\net48\ChromeleonCopy.pdb
+H:\GIT\chromeleon_base_parser\src\ChromeleonCopy\bin\Release\net48\ChromeleonCopy.exe.config
+H:\GIT\chromeleon_base_parser\src\ChromeleonCopy\bin\Release\net48\ChromeleonCopy.exe
+H:\GIT\chromeleon_base_parser\src\ChromeleonCopy\bin\Release\net48\ChromeleonCopy.pdb

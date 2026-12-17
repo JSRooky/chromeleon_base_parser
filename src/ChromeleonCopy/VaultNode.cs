@@ -1,3 +1,5 @@
+using System;
+
 namespace ChromeleonCopy
 {
     internal enum CopyMark
@@ -16,6 +18,8 @@ namespace ChromeleonCopy
         public string Name;
         public int Kind;
         public string FolderPath;
+        public DateTime? LastSaved;
+        public long? SizeBytes;
         public int Progress;
         public CopyMark Mark;
     }

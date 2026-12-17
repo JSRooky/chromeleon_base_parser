@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Drawing;
+using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Runtime.InteropServices;
@@ -15,6 +16,7 @@ namespace ChromeleonCopy
         private readonly TextBox baseBox = new TextBox();
         private readonly TextBox destinationBox = new TextBox();
         private readonly SequenceTree tree = new SequenceTree();
+        private readonly Panel columnHeader = new Panel();
         private readonly Dictionary<VaultNode, TreeNode> sequenceNodes = new Dictionary<VaultNode, TreeNode>();
         private readonly Button loadButton = new Button();
         private readonly Button compareButton = new Button();
@@ -46,8 +48,14 @@ namespace ChromeleonCopy
             loadButton.Width = 160;
             loadButton.Click += (sender, args) => LoadTree();
 
-            tree.Location = new Point(12, 96);
-            tree.Size = new Size(728, 340);
+            columnHeader.Location = new Point(12, 96);
+            columnHeader.Size = new Size(728, 18);
+            columnHeader.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            columnHeader.Paint += DrawColumnHeader;
+            tree.Resize += (sender, args) => columnHeader.Invalidate();
+
+            tree.Location = new Point(12, 114);
+            tree.Size = new Size(728, 322);
             tree.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             tree.CheckBoxes = true;
             tree.HideSelection = false;
@@ -94,7 +102,7 @@ namespace ChromeleonCopy
 
             Controls.AddRange(new Control[]
             {
-                baseLabel, baseBox, baseBrowse, loadButton, tree,
+                baseLabel, baseBox, baseBrowse, loadButton, columnHeader, tree,
                 toLabel, destinationBox, toBrowse, compareButton, copyButton, status, queueLabel
             });
         }
@@ -125,7 +133,7 @@ namespace ChromeleonCopy
 
             try
             {
-                List<VaultNode> nodes = VaultReader.Load(@"localhost\SQLEXPRESS", database);
+                List<VaultNode> nodes = VaultReader.Load(@"localhost\SQLEXPRESS", database, Path.Combine(baseBox.Text, "RawFiles"));
                 tree.BeginUpdate();
                 tree.Nodes.Clear();
                 sequenceNodes.Clear();
@@ -188,6 +196,28 @@ namespace ChromeleonCopy
         }
 
         private const int LabelGap = 10;
+        private const int DateColumnWidth = 132;
+        private const int SizeColumnWidth = 56;
+        private const int ColumnGap = 8;
+
+        private void SequenceColumns(out int dateLeft, out int sizeLeft, out int barLeft)
+        {
+            barLeft = tree.ClientSize.Width - ProgressBarWidth - 6;
+            sizeLeft = barLeft - SizeColumnWidth - ColumnGap;
+            dateLeft = sizeLeft - DateColumnWidth - ColumnGap;
+        }
+
+        private void DrawColumnHeader(object sender, PaintEventArgs e)
+        {
+            SequenceColumns(out int dateLeft, out int sizeLeft, out int barLeft);
+            int inset = tree.ClientRectangle.X;
+            var date = new Rectangle(dateLeft + inset, 0, DateColumnWidth, columnHeader.Height);
+            var size = new Rectangle(sizeLeft + inset, 0, SizeColumnWidth, columnHeader.Height);
+            TextRenderer.DrawText(e.Graphics, "Сохранён", Font, date, SystemColors.GrayText,
+                TextFormatFlags.VerticalCenter | TextFormatFlags.Left | TextFormatFlags.EndEllipsis | TextFormatFlags.NoPrefix);
+            TextRenderer.DrawText(e.Graphics, "МБ", Font, size, SystemColors.GrayText,
+                TextFormatFlags.VerticalCenter | TextFormatFlags.Right | TextFormatFlags.NoPrefix);
+        }
 
         private void DrawTreeNode(object sender, DrawTreeNodeEventArgs e)
         {
@@ -205,28 +235,54 @@ namespace ChromeleonCopy
             Color fore = sequence && vaultNode.Mark == CopyMark.Present
                 ? Color.Gray
                 : selected ? SystemColors.HighlightText : tree.ForeColor;
-            int barWidth = ProgressBarWidth;
-            int barLeft = tree.ClientSize.Width - barWidth - 6;
-            int textRight = sequence ? barLeft - 6 : tree.ClientSize.Width - 8;
+            SequenceColumns(out int dateLeft, out int sizeLeft, out int barLeft);
             int textLeft = e.Bounds.X + LabelGap;
+            int textRight = sequence ? dateLeft - 6 : tree.ClientSize.Width - 8;
             var textBounds = new Rectangle(textLeft, e.Bounds.Y, Math.Max(0, textRight - textLeft), e.Bounds.Height);
+            var rowBounds = sequence
+                ? new Rectangle(textLeft, e.Bounds.Y, Math.Max(0, sizeLeft + SizeColumnWidth - textLeft), e.Bounds.Height)
+                : textBounds;
             using (var brush = new SolidBrush(back))
             {
-                e.Graphics.FillRectangle(brush, textBounds);
+                e.Graphics.FillRectangle(brush, rowBounds);
             }
             TextRenderer.DrawText(e.Graphics, vaultNode.Name, tree.Font, textBounds, fore,
                 TextFormatFlags.VerticalCenter | TextFormatFlags.Left | TextFormatFlags.EndEllipsis | TextFormatFlags.NoPrefix);
+            if (sequence)
+            {
+                var dateBounds = new Rectangle(dateLeft, e.Bounds.Y, DateColumnWidth, e.Bounds.Height);
+                var sizeBounds = new Rectangle(sizeLeft, e.Bounds.Y, SizeColumnWidth, e.Bounds.Height);
+                TextRenderer.DrawText(e.Graphics, SavedText(vaultNode), tree.Font, dateBounds, fore,
+                    TextFormatFlags.VerticalCenter | TextFormatFlags.Left | TextFormatFlags.EndEllipsis | TextFormatFlags.NoPrefix);
+                TextRenderer.DrawText(e.Graphics, SizeText(vaultNode), tree.Font, sizeBounds, fore,
+                    TextFormatFlags.VerticalCenter | TextFormatFlags.Right | TextFormatFlags.NoPrefix);
+            }
 
             if (!sequence)
             {
                 return;
             }
 
+            int barWidth = ProgressBarWidth;
             var previousClip = e.Graphics.Clip;
             e.Graphics.SetClip(tree.ClientRectangle);
             var bar = new Rectangle(barLeft, e.Bounds.Y + 3, barWidth, Math.Max(8, e.Bounds.Height - 6));
             DrawProgressBar(e.Graphics, bar, vaultNode);
             e.Graphics.Clip = previousClip;
+        }
+
+        private static string SavedText(VaultNode vaultNode)
+        {
+            return vaultNode.LastSaved.HasValue
+                ? vaultNode.LastSaved.Value.ToString("dd.MM.yyyy HH:mm")
+                : "—";
+        }
+
+        private static string SizeText(VaultNode vaultNode)
+        {
+            return vaultNode.SizeBytes.HasValue
+                ? (vaultNode.SizeBytes.Value / 1048576.0).ToString("0.0", CultureInfo.CurrentCulture)
+                : "—";
         }
 
         private static void DrawProgressBar(Graphics graphics, Rectangle bar, VaultNode vaultNode)
