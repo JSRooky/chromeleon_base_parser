@@ -1,11 +1,11 @@
 {
   "version": 2,
-  "dgSpecHash": "sycJhkLAFlM=",
+  "dgSpecHash": "uJ88A26f9pQ=",
   "success": true,
-  "projectFilePath": "H:\\GIT\\chromeleon_base_parser\\src\\ChromeleonCopy\\ChromeleonCopy.csproj",
+  "projectFilePath": "C:\\Users\\Sirius\\Documents\\VSC\\chromeleon_base_parser\\src\\ChromeleonCopy\\ChromeleonCopy.csproj",
   "expectedPackageFiles": [
-    "C:\\Users\\ivart\\AppData\\Local\\Temp\\cursor-sandbox-cache\\d9aeefe33db0ddad54fdd4f93a201300\\nuget\\microsoft.netframework.referenceassemblies\\1.0.3\\microsoft.netframework.referenceassemblies.1.0.3.nupkg.sha512",
-    "C:\\Users\\ivart\\AppData\\Local\\Temp\\cursor-sandbox-cache\\d9aeefe33db0ddad54fdd4f93a201300\\nuget\\microsoft.netframework.referenceassemblies.net48\\1.0.3\\microsoft.netframework.referenceassemblies.net48.1.0.3.nupkg.sha512"
+    "C:\\Users\\Sirius\\AppData\\Local\\Temp\\cursor-sandbox-cache\\f81272823508f3867d95eea3009b2a0e\\nuget\\microsoft.netframework.referenceassemblies\\1.0.3\\microsoft.netframework.referenceassemblies.1.0.3.nupkg.sha512",
+    "C:\\Users\\Sirius\\AppData\\Local\\Temp\\cursor-sandbox-cache\\f81272823508f3867d95eea3009b2a0e\\nuget\\microsoft.netframework.referenceassemblies.net48\\1.0.3\\microsoft.netframework.referenceassemblies.net48.1.0.3.nupkg.sha512"
   ],
   "logs": []
 }

@@ -1,20 +1,20 @@
 {
   "format": 1,
   "restore": {
-    "H:\\GIT\\chromeleon_base_parser\\src\\ChromeleonCopy\\ChromeleonCopy.csproj": {}
+    "C:\\Users\\Sirius\\Documents\\VSC\\chromeleon_base_parser\\src\\ChromeleonCopy\\ChromeleonCopy.csproj": {}
   },
   "projects": {
-    "H:\\GIT\\chromeleon_base_parser\\src\\ChromeleonCopy\\ChromeleonCopy.csproj": {
+    "C:\\Users\\Sirius\\Documents\\VSC\\chromeleon_base_parser\\src\\ChromeleonCopy\\ChromeleonCopy.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "H:\\GIT\\chromeleon_base_parser\\src\\ChromeleonCopy\\ChromeleonCopy.csproj",
+        "projectUniqueName": "C:\\Users\\Sirius\\Documents\\VSC\\chromeleon_base_parser\\src\\ChromeleonCopy\\ChromeleonCopy.csproj",
         "projectName": "ChromeleonCopy",
-        "projectPath": "H:\\GIT\\chromeleon_base_parser\\src\\ChromeleonCopy\\ChromeleonCopy.csproj",
-        "packagesPath": "C:\\Users\\ivart\\AppData\\Local\\Temp\\cursor-sandbox-cache\\d9aeefe33db0ddad54fdd4f93a201300\\nuget",
-        "outputPath": "H:\\GIT\\chromeleon_base_parser\\src\\ChromeleonCopy\\obj\\",
+        "projectPath": "C:\\Users\\Sirius\\Documents\\VSC\\chromeleon_base_parser\\src\\ChromeleonCopy\\ChromeleonCopy.csproj",
+        "packagesPath": "C:\\Users\\Sirius\\AppData\\Local\\Temp\\cursor-sandbox-cache\\f81272823508f3867d95eea3009b2a0e\\nuget",
+        "outputPath": "C:\\Users\\Sirius\\Documents\\VSC\\chromeleon_base_parser\\src\\ChromeleonCopy\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
-          "C:\\Users\\ivart\\AppData\\Roaming\\NuGet\\NuGet.Config"
+          "C:\\Users\\Sirius\\AppData\\Roaming\\NuGet\\NuGet.Config"
         ],
         "originalTargetFrameworks": [
           "net48"
@@ -24,7 +24,6 @@
         },
         "frameworks": {
           "net48": {
-            "framework": "net48",
             "targetAlias": "net48",
             "projectReferences": {}
           }
@@ -39,11 +38,10 @@
           "auditLevel": "low",
           "auditMode": "direct"
         },
-        "SdkAnalysisLevel": "10.0.400"
+        "SdkAnalysisLevel": "10.0.100"
       },
       "frameworks": {
         "net48": {
-          "framework": "net48",
           "targetAlias": "net48",
           "dependencies": {
             "Microsoft.NETFramework.ReferenceAssemblies": {
@@ -53,7 +51,7 @@
               "autoReferenced": true
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.405\\RuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.116\\RuntimeIdentifierGraph.json"
         }
       },
       "runtimes": {
